@@ -60,10 +60,10 @@ The project is developed as an initial working prototype for ICT308 – Project 
 ### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Rajendra244/library-management
 ```
 
-Replace `YOUR_GITHUB_REPOSITORY_URL` with the actual repository URL.
+
 
 ### Step 2: Open the Project
 
