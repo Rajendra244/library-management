@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block title %}Overview · LibraryDesk{% endblock %}{% block heading %}Overview{% endblock %}
+{% block content %}
+<section class="welcome-row"><div><h2>Good to see you, {{ session.get('user_name','Admin').split(' ')[0] }} <span>✦</span></h2><p>Here’s what’s happening with your library today.</p></div><a class="btn btn-primary" href="{{ url_for('books') }}">＋ Add a book</a></section>
+<section class="stats-grid">
+ <article class="stat-card"><div class="stat-top"><span class="stat-icon green">▤</span><span class="stat-caption">COLLECTION</span></div><div class="stat-number">{{ stats.total_titles }}</div><div class="stat-label">Book titles</div><div class="stat-foot">Different titles in catalogue</div></article>
+ <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">▣</span><span class="stat-caption">IN TOTAL</span></div><div class="stat-number">{{ stats.total_copies }}</div><div class="stat-label">Total copies</div><div class="stat-foot">Across all book titles</div></article>
+ <article class="stat-card"><div class="stat-top"><span class="stat-icon mint">✓</span><span class="stat-caption">ON SHELF</span></div><div class="stat-number">{{ stats.available }}</div><div class="stat-label">Available copies</div><div class="stat-foot">Ready to be borrowed</div></article>
+ <article class="stat-card"><div class="stat-top"><span class="stat-icon amber">↗</span><span class="stat-caption">IN USE</span></div><div class="stat-number">{{ stats.unavailable }}</div><div class="stat-label">Unavailable copies</div><div class="stat-foot">Not currently available</div></article>
+</section>
+<section class="content-card"><div class="card-heading"><div><h3>Recently added books</h3><p>Your latest catalogue entries</p></div><a class="text-link" href="{{ url_for('books') }}">View all books →</a></div>
+<div class="table-wrap"><table><thead><tr><th>BOOK TITLE</th><th>AUTHOR</th><th>CATEGORY</th><th>AVAILABILITY</th></tr></thead><tbody>{% for book in recent %}<tr><td><div class="book-cell"><span class="mini-book">▤</span><strong>{{ book.title }}</strong></div></td><td>{{ book.author }}</td><td><span class="category-chip">{{ book.category }}</span></td><td><span class="availability {% if book.available > 0 %}available{% else %}out{% endif %}"><i></i>{{ book.available }} / {{ book.quantity }} available</span></td></tr>{% else %}<tr><td colspan="4" class="empty-state">No books yet. Add your first book to get started.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}
