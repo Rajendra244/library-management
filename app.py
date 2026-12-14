@@ -136,10 +136,15 @@ def edit_book(book_id):
     author = request.form.get('author', '').strip()
     category = request.form.get('category', '').strip()
     isbn = request.form.get('isbn', '').strip()
+    if not title or not author or not category:
+        flash('Please complete the title, author and category fields.', 'error')
+        return redirect(url_for('books'))
     try:
-        quantity = max(1, int(request.form.get('quantity', '1')))
+        quantity = int(request.form.get('quantity', '1'))
+        if quantity < 1:
+            raise ValueError
     except ValueError:
-        flash('Enter a valid quantity.', 'error')
+        flash('Quantity must be a whole number greater than zero.', 'error')
         return redirect(url_for('books'))
     with get_db() as db:
         existing = db.execute('SELECT quantity, available FROM books WHERE id = ?', (book_id,)).fetchone()
